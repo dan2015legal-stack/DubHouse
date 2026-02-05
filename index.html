@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DubHouse — Comunidade de Fandubs</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+/* RESET & BASE */
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body{
+  font-family:'Poppins', sans-serif;
+  background: linear-gradient(135deg, #0b0b18, #14142a) fixed; /* Fixed evita quebra em páginas longas */
+  color:#eaeaff;
+  line-height:1.6;
+  min-height: 100vh;
+}
+
+/* HERO */
+header{
+  max-width:1600px;
+  margin:auto;
+  padding:100px 30px;
+  text-align:center;
+}
+
+header h1{
+  font-size:3.4rem;
+  font-weight:700;
+  background: linear-gradient(90deg, #7c7cff, #b4b4ff);
+  -webkit-background-clip:text;
+  background-clip: text;
+  -webkit-text-fill-color:transparent;
+  line-height: 1.2;
+}
+
+header p{
+  max-width:900px;
+  margin:25px auto 0;
+  font-size:1.15rem;
+  color: rgba(234, 234, 255, 0.9); /* Melhor para performance que opacity puro */
+}
+
+/* BOTÃO */
+.join-btn{
+  display:inline-block;
+  margin-top:40px;
+  padding:18px 40px;
+  border-radius:45px;
+  background:linear-gradient(135deg, #6f6fff, #9a9aff);
+  color:#fff;
+  font-weight:600;
+  text-decoration:none;
+  transition: transform .3s ease, box-shadow .3s ease;
+}
+
+.join-btn:hover, .join-btn:focus{
+  transform:scale(1.06);
+  outline: none;
+  box-shadow: 0 10px 20px rgba(111, 111, 255, 0.2);
+}
+
+/* SEÇÕES */
+section{
+  max-width:1600px;
+  margin:auto;
+  padding:60px 30px; /* Reduzi levemente o respiro vertical */
+}
+
+h2{
+  font-size:2.5rem;
+  margin-bottom:25px;
+  color: #b4b4ff;
+}
+
+.text{
+  max-width:1100px;
+  font-size:1.05rem;
+  color: rgba(234, 234, 255, 0.95);
+}
+
+/* GRID */
+.grid{
+  margin-top:55px;
+  display:grid;
+  grid-template-columns:repeat(auto-fit, minmax(300px, 1fr));
+  gap:35px;
+}
+
+/* CARDS – LIQUID GLASS */
+.card{
+  background:rgba(255, 255, 255, 0.08);
+  backdrop-filter:blur(14px);
+  -webkit-backdrop-filter: blur(14px); /* Suporte para Safari */
+  border:1px solid rgba(255, 255, 255, 0.18);
+  border-radius:26px;
+  padding:34px;
+  transition: transform .35s ease, background .35s ease;
+  display: flex;
+  flex-direction: column;
+}
+
+.card:hover{
+  transform:translateY(-8px);
+  background:rgba(255, 255, 255, 0.12);
+}
+
+.card strong{
+  display: block;
+  font-size:1.18rem;
+  margin-bottom: 8px;
+}
+
+.card p{
+  margin-top: auto; /* Mantém alinhamento se textos variarem */
+  font-size:.96rem;
+  color: rgba(234, 234, 255, 0.85);
+}
+
+/* AVISO */
+.notice{
+  background:rgba(124, 124, 255, 0.12);
+  backdrop-filter:blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border:1px solid rgba(124, 124, 255, 0.4);
+  border-radius:26px;
+  padding:30px;
+  font-size:.95rem;
+  color:#e0e0ff;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* UNIVERSOS */
+.universe-container {
+  margin-top: 40px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.universe-tag{
+  display:inline-block;
+  padding:10px 18px;
+  margin:8px;
+  border-radius:30px;
+  background:rgba(255, 255, 255, 0.1);
+  border:1px solid rgba(255, 255, 255, 0.25);
+  backdrop-filter:blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  font-size:.9rem;
+  transition: .3s ease;
+  color: #fff;
+}
+
+.universe-tag:hover{
+  background:rgba(124, 124, 255, 0.25);
+  transform:scale(1.05);
+}
+
+/* FOOTER */
+footer{
+  text-align:center;
+  padding:60px 25px;
+  font-size:.85rem;
+}
+
+footer p {
+  opacity:.75;
+}
+
+footer strong{
+  display:block;
+  margin-top:10px;
+  color:#9a9aff;
+  text-shadow:0 0 12px rgba(154, 154, 255, 0.35);
+}
+
+/* RESPONSIVIDADE ADICIONAL */
+@media (max-width: 768px) {
+  header h1 { font-size: 2.5rem; }
+  h2 { font-size: 2rem; }
+  header { padding: 60px 20px; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>DubHouse</h1>
+  <p>
+    DubHouse é uma comunidade de dublagem focada em projetos criativos,
+    fandubs e obras feitas por fãs. Reunimos dubladores iniciantes e
+    experientes para dar voz a universos incríveis.
+  </p>
+
+  <a class="join-btn"
+     href="https://chat.whatsapp.com/DEyz0X6LWHe4VHd1IS3GrR?mode=gi_t"
+     target="_blank"
+     rel="noopener noreferrer"
+     aria-label="Entrar na Comunidade via WhatsApp (Abre em nova aba)">
+     Entrar na Comunidade
+  </a>
+</header>
+
+<main>
+  <section aria-label="Aviso importante">
+    <div class="notice" role="status">
+      <span>⚠️</span>
+      <p>Alguns projetos podem estar temporariamente pausados ou em baixa atividade.
+      Isso é normal em comunidades grandes e não significa abandono.</p>
+    </div>
+  </section>
+
+  <section id="como-participar">
+    <h2>Como dublar com a gente</h2>
+    <div class="text">
+      A DubHouse funciona através de grupos-projeto. Cada grupo representa
+      um universo diferente e possui sua própria organização interna.
+    </div>
+
+    <div class="grid">
+      <article class="card">
+        <strong>1. Escolha um projeto</strong>
+        <p>Entre no grupo do universo que você deseja dublar.</p>
+      </article>
+      <article class="article card">
+        <strong>2. Peça os personagens</strong>
+        <p>Os ADMs informam quais personagens estão disponíveis.</p>
+      </article>
+      <article class="article card">
+        <strong>3. Faça o teste</strong>
+        <p>Envie o áudio e aguarde a avaliação da equipe.</p>
+      </article>
+    </div>
+  </section>
+
+  <section id="dicas-gravacao">
+    <h2>Como gravar bem sua dublagem</h2>
+    <div class="grid">
+      <article class="card">
+        <strong>Ambiente silencioso</strong>
+        <p>Evite ruídos externos.</p>
+      </article>
+      <article class="card">
+        <strong>Microfone correto</strong>
+        <p>Mantenha distância adequada.</p>
+      </article>
+      <article class="card">
+        <strong>Áudio limpo</strong>
+        <p>Sem efeitos ou música.</p>
+      </article>
+    </div>
+  </section>
+
+  <section id="universos">
+    <h2>Universos e projetos trabalhados</h2>
+    <div class="text">
+      A DubHouse trabalha com uma grande variedade de universos.
+      Estes são alguns dos projetos e fandoms que já passaram
+      ou ainda estão ativos na comunidade:
+    </div>
+
+    <div class="universe-container">
+      <span class="universe-tag">Friday Night Funkin (FNF)</span>
+      <span class="universe-tag">Hazbin Hotel</span>
+      <span class="universe-tag">Helluva Boss</span>
+      <span class="universe-tag">Five Nights at Freddy’s (FNAF)</span>
+      <span class="universe-tag">O Incrível Circo Digital</span>
+      <span class="universe-tag">Dandadan</span>
+      <span class="universe-tag">Jujutsu Kaisen</span>
+      <span class="universe-tag">Brawl Stars</span>
+      <span class="universe-tag">Underverse</span>
+      <span class="universe-tag">Pokémon</span>
+      <span class="universe-tag">Blue Lock</span>
+      <span class="universe-tag">Demon Slayer</span>
+      <span class="universe-tag">JoJo’s Bizarre Adventure</span>
+      <span class="universe-tag">Sally Face</span>
+      <span class="universe-tag">Sonic</span>
+      <span class="universe-tag">Hollow Knight</span>
+      <span class="universe-tag">One Piece</span>
+      <span class="universe-tag">One Punch Man</span>
+      <span class="universe-tag">Patrulha Canina</span>
+      <span class="universe-tag">E muitos outros…</span>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p>© DubHouse — Comunidade de Fandubs</p>
+  <strong>Site oficial da DubHouse • Desenvolvido por Daniel</strong>
+</footer>
+
+</body>
+</html>
